@@ -17,7 +17,7 @@
     "sitemap": "^8.0.0"
   },
   "devDependencies": {
-    "chokidar": "^4.0.0",
+    "chokidar": "^6.0.0",
     "serve": "^14.2.0"
   },
   "engines": {
