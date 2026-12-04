@@ -14,7 +14,7 @@
     "gray-matter": "^4.0.3",
     "shiki": "^1.6.0",
     "feed": "^4.2.2",
-    "sitemap": "^8.0.0"
+    "sitemap": "^10.0.0"
   },
   "devDependencies": {
     "chokidar": "^4.0.0",
