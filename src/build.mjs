@@ -16,9 +16,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const PUBLIC_DIR = path.join(ROOT, 'public');
+const IMAGES_DIR = path.join(ROOT, 'docs', 'images');
+const PUBLIC_IMAGES_DIR = path.join(PUBLIC_DIR, 'images');
 const TEMPLATES_DIR = path.join(ROOT, 'src', 'templates');
 const STYLES_DIR = path.join(ROOT, 'src', 'styles');
 const SCRIPTS_DIR = path.join(ROOT, 'src', 'scripts');
+
+// Supported image extensions
+const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.avif', '.ico'];
 
 // Site configuration
 const SITE = {
@@ -80,6 +85,40 @@ function ensureDir(dir) {
 function copyFile(src, dest) {
   ensureDir(path.dirname(dest));
   fs.copyFileSync(src, dest);
+}
+
+// Copy all images from docs/images to public/images
+function copyImages() {
+  const copiedFiles = [];
+  
+  if (!fs.existsSync(IMAGES_DIR)) {
+    return copiedFiles;
+  }
+  
+  ensureDir(PUBLIC_IMAGES_DIR);
+  
+  function copyRecursive(srcDir, destDir) {
+    const entries = fs.readdirSync(srcDir, { withFileTypes: true });
+    
+    for (const entry of entries) {
+      const srcPath = path.join(srcDir, entry.name);
+      const destPath = path.join(destDir, entry.name);
+      
+      if (entry.isDirectory()) {
+        ensureDir(destPath);
+        copyRecursive(srcPath, destPath);
+      } else {
+        const ext = path.extname(entry.name).toLowerCase();
+        if (IMAGE_EXTENSIONS.includes(ext)) {
+          copyFile(srcPath, destPath);
+          copiedFiles.push(entry.name);
+        }
+      }
+    }
+  }
+  
+  copyRecursive(IMAGES_DIR, PUBLIC_IMAGES_DIR);
+  return copiedFiles;
 }
 
 function readTemplate(name) {
@@ -304,6 +343,12 @@ async function build() {
   ensureDir(scriptsDir);
   copyFile(path.join(SCRIPTS_DIR, 'nav.js'), path.join(scriptsDir, 'nav.js'));
   console.log('  ✓ scripts/nav.js');
+  
+  // Copy images
+  const images = copyImages();
+  if (images.length > 0) {
+    console.log(`  ✓ images/ (${images.length} files)`);
+  }
   
   // Generate RSS
   fs.writeFileSync(path.join(PUBLIC_DIR, 'rss.xml'), generateRSS(posts));

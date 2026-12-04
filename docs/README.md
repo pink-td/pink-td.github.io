@@ -29,6 +29,27 @@ description: 文章简介（可选）
 |------|------|
 | `description` | 文章简介，用于 SEO 和列表预览 |
 
+## 图片支持
+
+### 方式一：本地图片（推荐）
+
+1. 在 `docs/images/` 目录下放置图片文件
+2. 在 Markdown 中引用：
+
+```markdown
+![图片描述](/images/your-image.png)
+```
+
+支持的图片格式：`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.svg`, `.avif`, `.ico`
+
+### 方式二：远程图片
+
+直接使用完整 URL：
+
+```markdown
+![图片描述](https://example.com/image.png)
+```
+
 ## 支持的 Markdown 功能
 
 - 标题（H1-H6）
