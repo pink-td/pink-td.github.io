@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" data-type="blog" data-radius="soft" data-motion="subtle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="page-type" content="blog">
+  <meta name="site-kind" content="software">
+  
+  <title>{{title}} | Daily Me</title>
+  <meta name="description" content="{{description}}">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{title}} | Daily Me">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="{{ogType}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:site_name" content="Daily Me">
+  
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#FAFAFA">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/main.css">
+  
+  <!-- RSS -->
+  <link rel="alternate" type="application/rss+xml" title="Daily Me" href="/rss.xml">
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main" class="skip-link">跳转到主要内容</a>
+  
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">Daily Me</a>
+      
+      <nav class="site-nav" aria-label="主导航">
+        <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>菜单</span>
+        </button>
+        
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/" aria-current="page">首页</a></li>
+          <li><a href="/archives/">归档</a></li>
+          <li><a href="/about/">关于</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main id="main" class="main-content">
+    {{content}}
+  </main>
+  
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; {{year}} Daily Me. All rights reserved.</p>
+      <p class="footer-links">
+        <a href="https://github.com/pink-td" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+  
+  <!-- Navigation Script -->
+  <script src="/scripts/nav.js" type="module"></script>
+</body>
+</html>

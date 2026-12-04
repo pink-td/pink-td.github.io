@@ -1,4 +1,24 @@
+# Dependencies
 node_modules/
+
+# Build output
 public/
-db.json
-.deploy_git/
+
+# Cache
+.cache/
+.mwg/
+.taste-skill/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*

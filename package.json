@@ -1,27 +1,26 @@
 {
-  "name": "hexo-site",
-  "version": "0.0.0",
+  "name": "daily-me-blog",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "hexo generate",
-    "clean": "hexo clean",
-    "deploy": "hexo deploy",
-    "server": "hexo server"
-  },
-  "hexo": {
-    "version": "7.3.0"
+    "dev": "node src/build.mjs --dev",
+    "build": "node src/build.mjs",
+    "serve": "npx serve public -p 3000"
   },
   "dependencies": {
-    "hexo": "^7.0.0",
-    "hexo-deployer-git": "^4.0.0",
-    "hexo-generator-archive": "^2.0.0",
-    "hexo-generator-category": "^2.0.0",
-    "hexo-generator-index": "^3.0.0",
-    "hexo-generator-tag": "^2.0.0",
-    "hexo-renderer-ejs": "^2.0.0",
-    "hexo-renderer-marked": "^6.0.0",
-    "hexo-renderer-stylus": "^3.0.0",
-    "hexo-server": "^3.0.0",
-    "hexo-theme-landscape": "^1.0.0"
+    "markdown-it": "^15.0.0",
+    "markdown-it-anchor": "^9.2.0",
+    "gray-matter": "^4.0.3",
+    "shiki": "^1.6.0",
+    "feed": "^4.2.2",
+    "sitemap": "^8.0.0"
+  },
+  "devDependencies": {
+    "chokidar": "^4.0.0",
+    "serve": "^14.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
