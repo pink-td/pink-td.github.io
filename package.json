@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "markdown-it": "^15.0.0",
-    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-anchor": "^10.1.0",
     "gray-matter": "^4.0.3",
     "shiki": "^1.6.0",
     "feed": "^4.2.2",
